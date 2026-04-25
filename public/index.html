@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>2 Ô Realtime</title>
+<script src="/socket.io/socket.io.js"></script>
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #222;
+    gap: 20px;
+}
+.box {
+    width: 200px;
+    height: 200px;
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    overflow: auto;
+    outline: none;
+}
+</style>
+</head>
+<body>
+
+<div id="box1" class="box" contenteditable="true"></div>
+<div id="box2" class="box" contenteditable="true"></div>
+
+<script>
+const socket = io();
+
+const box1 = document.getElementById("box1");
+const box2 = document.getElementById("box2");
+
+// nhận dữ liệu từ server
+socket.on("update", (data) => {
+    box1.innerHTML = data.box1;
+    box2.innerHTML = data.box2;
+});
+
+// gửi dữ liệu khi nhập
+function sendData() {
+    socket.emit("edit", {
+        box1: box1.innerHTML,
+        box2: box2.innerHTML
+    });
+}
+
+box1.addEventListener("input", sendData);
+box2.addEventListener("input", sendData);
+</script>
+
+</body>
+</html>
